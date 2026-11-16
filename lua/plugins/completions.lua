@@ -1,6 +1,8 @@
 return {
   {
     "hrsh7th/nvim-cmp",
+    -- Loaded when completion is first needed instead of at startup.
+    event = { "InsertEnter", "CmdlineEnter" },
     dependencies = {
       "hrsh7th/cmp-nvim-lsp",
       "hrsh7th/cmp-nvim-lua",
@@ -8,19 +10,20 @@ return {
       "hrsh7th/cmp-cmdline",
       "hrsh7th/cmp-buffer",
       "L3MON4D3/LuaSnip",
+      -- Ready-made snippets for most languages (LuaSnip had none loaded).
+      "rafamadriz/friendly-snippets",
       "saadparwaiz1/cmp_luasnip",
       "roobert/tailwindcss-colorizer-cmp.nvim",
       "onsails/lspkind.nvim",
     },
     config = function()
-      -- EN: Load required modules for autocompletion, snippet handling, and icons.
-      -- ES: Carga los módulos necesarios para autocompletado, manejo de snippets e íconos.
+      -- Load required modules for autocompletion, snippet handling, and icons.
       local cmp = require("cmp")
       local lspkind = require("lspkind")
       local luasnip = require("luasnip")
+      require("luasnip.loaders.from_vscode").lazy_load()
 
-      -- EN: Keymaps to jump between snippet placeholders using Ctrl+L and Ctrl+J.
-      -- ES: Atajos para moverse entre los marcadores de los snippets con Ctrl+L y Ctrl+J.
+      -- Keymaps to jump between snippet placeholders using Ctrl+L and Ctrl+J.
       vim.keymap.set({ "i", "s" }, "<C-L>", function()
         luasnip.jump(1)
       end, { silent = true })
@@ -29,19 +32,16 @@ return {
         luasnip.jump(-1)
       end, { silent = true })
 
-      -- EN: Main CMP setup configuration.
-      -- ES: Configuración principal del plugin CMP.
+      -- Main CMP setup configuration.
       cmp.setup({
-        -- EN: Defines how snippets are expanded in completion suggestions.
-        -- ES: Define cómo se expanden los snippets en las sugerencias de autocompletado.
+        -- Defines how snippets are expanded in completion suggestions.
         snippet = {
           expand = function(args)
             luasnip.lsp_expand(args.body)
           end,
         },
 
-        -- EN: Configure bordered completion and documentation windows.
-        -- ES: Configura las ventanas de autocompletado y documentación con bordes.
+        -- Configure bordered completion and documentation windows.
         window = {
           completion = cmp.config.window.bordered({
             winhighlight = "Normal:Normal,FloatBorder:FloatBorder,CursorLine:Visual,Search:None",
@@ -49,22 +49,15 @@ return {
           documentation = cmp.config.window.bordered(),
         },
 
-        -- EN: Define key mappings for CMP navigation and confirmation.
-        -- ES: Define los atajos de teclado para la navegación y confirmación en CMP.
+        -- Define key mappings for CMP navigation and confirmation.
         mapping = cmp.mapping.preset.insert({
-          ["<C-b>"] = cmp.mapping.scroll_docs(-4),     -- EN: Scroll documentation up
-                                                      -- ES: Desplaza la documentación hacia arriba
-          ["<C-f>"] = cmp.mapping.scroll_docs(4),      -- EN: Scroll documentation down
-                                                      -- ES: Desplaza la documentación hacia abajo
-          ["<C-Space>"] = cmp.mapping.complete(),      -- EN: Manually trigger completion
-                                                      -- ES: Activa manualmente el autocompletado
-          ["<C-e>"] = cmp.mapping.abort(),             -- EN: Close completion window
-                                                      -- ES: Cierra la ventana de autocompletado
-          ["<CR>"] = cmp.mapping.confirm({ select = true }), -- EN: Confirm selection with Enter
-                                                             -- ES: Confirma la selección con Enter
+          ["<C-b>"] = cmp.mapping.scroll_docs(-4),     -- Scroll documentation up
+          ["<C-f>"] = cmp.mapping.scroll_docs(4),      -- Scroll documentation down
+          ["<C-Space>"] = cmp.mapping.complete(),      -- Manually trigger completion
+          ["<C-e>"] = cmp.mapping.abort(),             -- Close completion window
+          ["<CR>"] = cmp.mapping.confirm({ select = true }), -- Confirm selection with Enter
 
-          -- EN: Tab and Shift-Tab navigate through completion items or snippets.
-          -- ES: Tab y Shift-Tab navegan entre los ítems de autocompletado o snippets.
+          -- Tab and Shift-Tab navigate through completion items or snippets.
           ["<Tab>"] = cmp.mapping(function(fallback)
             if cmp.visible() then
               cmp.select_next_item()
@@ -86,21 +79,20 @@ return {
           end, { "i", "s" }),
         }),
 
-        -- EN: Define completion sources such as LSP, LuaSnip, and buffer.
-        -- ES: Define las fuentes de autocompletado como LSP, LuaSnip y buffer.
+        -- Define completion sources such as LSP, LuaSnip, and buffer.
         sources = cmp.config.sources({
+          { name = "lazydev", group_index = 0 }, -- require("...") paths in Neovim Lua
           { name = "nvim_lsp" },
           { name = "luasnip" },
           { name = "nvim_lua" },
+          { name = "path" },
           { name = "buffer" },
         }),
 
-        -- EN: Customize how items are displayed in the completion menu.
-        -- ES: Personaliza cómo se muestran los ítems en el menú de autocompletado.
+        -- Customize how items are displayed in the completion menu.
         formatting = {
           format = function(entry, vim_item)
-            -- EN: Add icons and labels using lspkind.
-            -- ES: Agrega íconos y etiquetas usando lspkind.
+            -- Add icons and labels using lspkind.
             vim_item = lspkind.cmp_format({
               mode = "symbol_text",
               maxwidth = 50,
@@ -110,19 +102,19 @@ return {
                 nvim_lsp = "[LSP]",
                 nvim_lua = "[Lua]",
                 luasnip = "[Snip]",
+                path = "[Path]",
+                lazydev = "[Lazy]",
                 latex_symbols = "[Latex]",
               },
             })(entry, vim_item)
 
-            -- EN: Add TailwindCSS color preview integration.
-            -- ES: Añade integración con TailwindCSS para mostrar colores.
+            -- Add TailwindCSS color preview integration.
             vim_item = require("tailwindcss-colorizer-cmp").formatter(entry, vim_item)
             return vim_item
           end,
         },
 
-        -- EN: Enable completion only when not inside comments or command mode.
-        -- ES: Habilita el autocompletado solo cuando no se esté dentro de comentarios o en modo comando.
+        -- Enable completion only when not inside comments or command mode.
         enabled = function()
           local context = require("cmp.config.context")
           if vim.api.nvim_get_mode().mode == "c" then
@@ -134,8 +126,7 @@ return {
         end,
       })
 
-      -- EN: Enable CMP for search modes ("/" and "?") using buffer source.
-      -- ES: Habilita CMP para los modos de búsqueda ("/" y "?") usando el buffer como fuente.
+      -- Enable CMP for search modes ("/" and "?") using buffer source.
       cmp.setup.cmdline({ "/", "?" }, {
         mapping = cmp.mapping.preset.cmdline(),
         sources = {
@@ -143,8 +134,7 @@ return {
         },
       })
 
-      -- EN: Enable CMP for command-line mode (":") with path and command sources.
-      -- ES: Habilita CMP para el modo de línea de comandos (":") con las fuentes de path y command.
+      -- Enable CMP for command-line mode (":") with path and command sources.
       cmp.setup.cmdline(":", {
         mapping = cmp.mapping.preset.cmdline(),
         sources = cmp.config.sources(

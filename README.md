@@ -31,20 +31,48 @@ It is focused on a clean UI, LSP, Telescope, Neo-tree, Treesitter, Git tools, an
 - Recommended Neovim version: `0.11.3+`
 - Plugin manager: `lazy.nvim`
 - Lua helper: `lazydev.nvim`
-- External tools: `git`, `node`, `npm`
+- External tools: `git`, `node`, `npm`, `ripgrep`, `fd`, `unzip`, `make` + a C compiler (Treesitter parsers, fzf-native); `lazygit` is optional
 
 ### 🚀 What was refreshed
 
-- Updated the Lua development helper from `neodev.nvim` to `lazydev.nvim`
-- Fixed the modern LSP flow with `vim.lsp.config()` + `vim.lsp.enable()`
-- Removed a duplicate Git plugin definition
+- Formatting moved from `none-ls` to `conform.nvim`; the formatters (stylua, prettier, ruff, goimports, shfmt, clang-format) are installed by Mason on first start
+- LSP keymaps on attach, inlay hints, document highlight, JSON/YAML schemas, and QML support (`qmlls`, Qt's own language server)
+- New helpers: which-key, Trouble, todo-comments, nvim-surround, sticky context, inline colour swatches, Diffview and LazyGit
+- Debugging with `nvim-dap` (Go, Python, C/C++/Rust, Node) and its UI
+- Snippets (`friendly-snippets`), path completion, Telescope 0.2 with the native fzf sorter
+- Editor options: system clipboard, persistent undo, smart-case search, live `:s` preview
+- Faster startup: LSP, completion and formatting load on demand
+- `asm_lsp` was dropped from the automatic installs (Mason needs `cargo` to build it)
+
+### ⌨️ Main keymaps
+
+Leader is `Space`; press it and wait to see every keymap (which-key).
+
+| Keys | Action |
+|---|---|
+| `Ctrl+p` / `Space f g` | Find files / search text |
+| `Ctrl+n` | File tree (Neo-tree) |
+| `gd` `gi` `gy` / `Space g r` | Definition, implementation, type / references |
+| `Space c a` / `Space r n` | Code action / rename |
+| `Space g f` / `Space u f` | Format / toggle format on save |
+| `Space x x` | Diagnostics list (Trouble) |
+| `Space l g` / `Space g v` | LazyGit / diff view |
+| `]h` `[h` / `Space g s` | Next, previous git hunk / stage hunk |
+| `F5` / `Space d b` | Start debugging / toggle breakpoint |
+| `Shift+l` `Shift+h` / `Space b d` | Next, previous buffer / close buffer |
 
 ### 📁 Main structure
 
 - `init.lua`: bootstraps `lazy.nvim` and starts the config
 - `lua/vim-options.lua`: core editor options and base keymaps
-- `lua/plugins/`: one file per plugin or feature area
+- `lua/weckt-palette.lua`: the Catppuccin palette of the active flavour, shared by the UI plugins
+- `lua/plugins/`: one file per plugin or feature area (`editor.lua`, `formatting.lua` and `debug.lua` are the new ones)
 - `docs/HOW_NCATT_WORKS.md`: simple explanation of how Ncatt works
+
+### 🎨 Theme
+
+Ncatt follows `vim.o.background`: Catppuccin Mocha when dark, Latte when light.
+`flavor.lua` (optional, written by a system theme switcher such as weckt) can set the background and `vim.g.weckt_colorscheme` before the plugins load.
 
 ### 🛠️ Installation
 
@@ -57,8 +85,8 @@ Then run `:Lazy sync` if needed.
 
 ### 📚 Extra notes
 
-- Images live in [`imgs/`](/home/swenthdev/Documents/Tech/Ncatt/imgs)
-- Project guide: [`docs/HOW_NCATT_WORKS.md`](/home/swenthdev/Documents/Tech/Ncatt/docs/HOW_NCATT_WORKS.md)
+- Images live in [`imgs/`](imgs)
+- Project guide: [`docs/HOW_NCATT_WORKS.md`](docs/HOW_NCATT_WORKS.md)
 
 ### 📝 License
 
@@ -92,20 +120,48 @@ Está enfocada en una interfaz limpia, LSP, Telescope, Neo-tree, Treesitter, her
 - Versión recomendada de Neovim: `0.11.3+`
 - Gestor de plugins: `lazy.nvim`
 - Ayudante para Lua: `lazydev.nvim`
-- Herramientas externas: `git`, `node`, `npm`
+- Herramientas externas: `git`, `node`, `npm`, `ripgrep`, `fd`, `unzip`, `make` y un compilador de C (parsers de Treesitter, fzf-native); `lazygit` es opcional
 
 ### 🚀 Qué se actualizó
 
-- Se cambió `neodev.nvim` por `lazydev.nvim`
-- Se corrigió el flujo LSP moderno con `vim.lsp.config()` + `vim.lsp.enable()`
-- Se eliminó una definición duplicada de plugins Git
+- El formateo pasó de `none-ls` a `conform.nvim`; Mason instala los formateadores (stylua, prettier, ruff, goimports, shfmt, clang-format) en el primer arranque
+- Atajos LSP al conectar el servidor, inlay hints, resaltado del símbolo, esquemas JSON/YAML y soporte para QML (`qmlls`, el servidor de Qt)
+- Ayudas nuevas: which-key, Trouble, todo-comments, nvim-surround, contexto fijo, muestras de color en el código, Diffview y LazyGit
+- Depuración con `nvim-dap` (Go, Python, C/C++/Rust, Node) y su interfaz
+- Snippets (`friendly-snippets`), autocompletado de rutas, Telescope 0.2 con el ordenador nativo fzf
+- Opciones del editor: portapapeles del sistema, undo persistente, búsqueda smart-case, vista previa de `:s`
+- Arranque más rápido: LSP, autocompletado y formateo cargan bajo demanda
+- `asm_lsp` salió de las instalaciones automáticas (Mason necesita `cargo` para compilarlo)
+
+### ⌨️ Atajos principales
+
+El líder es `Espacio`; púlsalo y espera para ver todos los atajos (which-key).
+
+| Teclas | Acción |
+|---|---|
+| `Ctrl+p` / `Espacio f g` | Buscar archivos / buscar texto |
+| `Ctrl+n` | Árbol de archivos (Neo-tree) |
+| `gd` `gi` `gy` / `Espacio g r` | Definición, implementación, tipo / referencias |
+| `Espacio c a` / `Espacio r n` | Acción de código / renombrar |
+| `Espacio g f` / `Espacio u f` | Formatear / activar formateo al guardar |
+| `Espacio x x` | Lista de diagnósticos (Trouble) |
+| `Espacio l g` / `Espacio g v` | LazyGit / vista de diffs |
+| `]h` `[h` / `Espacio g s` | Siguiente, anterior cambio de git / preparar cambio |
+| `F5` / `Espacio d b` | Iniciar depuración / punto de interrupción |
+| `Shift+l` `Shift+h` / `Espacio b d` | Buffer siguiente, anterior / cerrar buffer |
 
 ### 📁 Estructura principal
 
 - `init.lua`: inicializa `lazy.nvim` y arranca la config
 - `lua/vim-options.lua`: opciones base del editor y atajos principales
-- `lua/plugins/`: un archivo por plugin o área funcional
+- `lua/weckt-palette.lua`: la paleta Catppuccin del sabor activo, compartida por los plugins de interfaz
+- `lua/plugins/`: un archivo por plugin o área funcional (`editor.lua`, `formatting.lua` y `debug.lua` son los nuevos)
 - `docs/HOW_NCATT_WORKS.md`: explicación simple de cómo funciona Ncatt
+
+### 🎨 Tema
+
+Ncatt sigue `vim.o.background`: Catppuccin Mocha en oscuro y Latte en claro.
+`flavor.lua` (opcional, lo escribe un cambiador de tema del sistema como weckt) puede fijar el fondo y `vim.g.weckt_colorscheme` antes de cargar los plugins.
 
 ### 🛠️ Instalación
 
@@ -118,8 +174,8 @@ Luego ejecuta `:Lazy sync` si hace falta.
 
 ### 📚 Notas extra
 
-- Las imágenes están en [`imgs/`](/home/swenthdev/Documents/Tech/Ncatt/imgs)
-- Guía del proyecto: [`docs/HOW_NCATT_WORKS.md`](/home/swenthdev/Documents/Tech/Ncatt/docs/HOW_NCATT_WORKS.md)
+- Las imágenes están en [`imgs/`](imgs)
+- Guía del proyecto: [`docs/HOW_NCATT_WORKS.md`](docs/HOW_NCATT_WORKS.md)
 
 ### 📝 Licencia
 

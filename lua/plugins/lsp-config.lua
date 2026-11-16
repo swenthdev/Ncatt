@@ -1,10 +1,9 @@
 return {
   {
     "williamboman/mason.nvim",
-    lazy = false,
+    cmd = "Mason",
     config = function()
-      -- EN: Sets up Mason with a rounded border and custom icons for package states.
-      -- ES: Configura Mason con bordes redondeados e íconos personalizados para los estados de los paquetes.
+      -- Sets up Mason with a rounded border and custom icons for package states.
       require("mason").setup({
         ui = {
           border = "rounded",
@@ -19,186 +18,185 @@ return {
   },
   {
     "williamboman/mason-lspconfig.nvim",
-    lazy = false,
     dependencies = { "williamboman/mason.nvim" },
     opts = {
-      -- EN: List of LSP servers Mason should install automatically.
-      -- ES: Lista de servidores LSP que Mason debe instalar automáticamente.
+      -- List of LSP servers Mason should install automatically.
       ensure_installed = {
-        -- EN: Web / scripting languages.
-        -- ES: Lenguajes web y de scripting.
+        -- Web / scripting languages.
         "ts_ls",         -- TypeScript / JavaScript
         "html",          -- HTML
         "cssls",         -- CSS
         "jsonls",        -- JSON
 
-        -- EN: Systems / compiled languages.
-        -- ES: Lenguajes de sistemas / compilados.
+        -- Systems / compiled languages.
         "jdtls",         -- Java
         "rust_analyzer", -- Rust
         "gopls",         -- Go
         "clangd",        -- C / C++
-        "asm_lsp",       -- Assembly
+        -- asm_lsp is left out: Mason builds it with cargo, which most
+        -- machines lack (the install failed with "failed to install asm_lsp")
 
-        -- EN: Scripting / interpreted languages.
-        -- ES: Lenguajes de scripting / interpretados.
+        -- Scripting / interpreted languages.
         "pyright",       -- Python
         "intelephense",  -- PHP
         "bashls",        -- Bash / Shell
 
-        -- EN: Config / infrastructure languages.
-        -- ES: Lenguajes de configuración / infraestructura.
+        -- Config / infrastructure languages.
         "yamlls",        -- YAML
         "dockerls",      -- Dockerfile
         "sqlls",         -- SQL
         "taplo",         -- TOML (Cargo.toml, pyproject.toml, etc.)
         "terraformls",   -- Terraform / HCL
 
-        -- EN: Markup / documentation formats.
-        -- ES: Formatos de marcado / documentación.
+        -- Markup / documentation formats.
         "marksman",      -- Markdown (links, headings, references)
         "lemminx",       -- XML / SVG / Maven POM / Spring XML
 
-        -- EN: Editor tooling.
-        -- ES: Herramientas del editor.
+        -- Editor tooling.
         "lua_ls",        -- Lua (Neovim config)
       },
-      -- EN: `automatic_installation` was removed from mason-lspconfig (no longer
-      --     compatible with the native vim.lsp.config() mechanism, see its
-      --     CHANGELOG); it was a silent no-op here. `ensure_installed` above
-      --     already installs these servers, and `automatic_enable` (on by
-      --     default) calls vim.lsp.enable() for them automatically.
-      -- ES: `automatic_installation` fue eliminado de mason-lspconfig (ya no es
-      --     compatible con el mecanismo nativo vim.lsp.config(), ver su
-      --     CHANGELOG); aquí no hacía nada. `ensure_installed` de arriba ya
-      --     instala estos servidores, y `automatic_enable` (activo por defecto)
-      --     llama a vim.lsp.enable() por ellos automáticamente.
+      -- `automatic_enable` (on by default) calls vim.lsp.enable() for every
+      --     server Mason installed. qmlls is not a Mason package (it ships
+      --     with Qt); it is enabled by hand below.
     },
   },
   {
     "neovim/nvim-lspconfig",
-    lazy = false,
+    -- Loaded with the first file instead of at startup (faster dashboard).
+    event = { "BufReadPre", "BufNewFile" },
     dependencies = {
       "williamboman/mason.nvim",
       "williamboman/mason-lspconfig.nvim",
       "hrsh7th/cmp-nvim-lsp",
+      -- JSON/YAML schemas (package.json, tsconfig, GitHub workflows,
+      --     docker-compose, ...) for jsonls and yamlls.
+      "b0o/SchemaStore.nvim",
     },
     config = function()
-      -- EN: Adds completion capabilities from nvim-cmp to all LSP servers.
-      -- ES: Agrega las capacidades de autocompletado de nvim-cmp a todos los servidores LSP.
-      local capabilities = require("cmp_nvim_lsp").default_capabilities()
+      -- Adds completion capabilities from nvim-cmp to all LSP servers.
+      vim.lsp.config("*", {
+        capabilities = require("cmp_nvim_lsp").default_capabilities(),
+      })
 
-      -- EN: List of all LSP servers to configure with default capabilities.
-      --     Servers with custom settings (e.g., lua_ls) are configured separately below.
-      -- ES: Lista de todos los servidores LSP que se configurarán con las capacidades por defecto.
-      --     Los servidores con configuración personalizada (p. ej., lua_ls) se configuran por separado abajo.
-      local servers = {
-        -- EN: Web / scripting languages.
-        -- ES: Lenguajes web y de scripting.
-        "ts_ls",         -- TypeScript / JavaScript
-        "html",          -- HTML
-        "cssls",         -- CSS
-        "jsonls",        -- JSON
-
-        -- EN: Systems / compiled languages.
-        -- ES: Lenguajes de sistemas / compilados.
-        "jdtls",         -- Java
-        "rust_analyzer", -- Rust
-        "gopls",         -- Go
-        "clangd",        -- C / C++
-        "asm_lsp",       -- Assembly
-        "cmake-language-server", -- CMake (build system)
-
-        -- EN: Scripting / interpreted languages.
-        -- ES: Lenguajes de scripting / interpretados.
-        "pyright",       -- Python
-        "intelephense",  -- PHP
-        "bashls",        -- Bash / Shell
-
-        -- EN: Config / infrastructure languages.
-        -- ES: Lenguajes de configuración / infraestructura.
-        "yamlls",        -- YAML
-        "dockerls",      -- Dockerfile
-        "sqlls",         -- SQL
-        "taplo",         -- TOML (Cargo.toml, pyproject.toml, etc.)
-        "nginx-language-server", -- Nginx config files
-        "terraformls",   -- Terraform / HCL
-
-        -- EN: Markup / documentation formats.
-        -- ES: Formatos de marcado / documentación.
-        "marksman",      -- Markdown (links, headings, references)
-        "lemminx",       -- XML / SVG / Maven POM / Spring XML
-
-        -- EN: Editor tooling.
-        -- ES: Herramientas del editor.
-        "lua_ls",        -- Lua (Neovim config)
-      }
-
-      -- EN: New LSP configuration method (replaces deprecated require('lspconfig')).
-      -- ES: Nuevo método de configuración LSP (reemplaza el require('lspconfig') obsoleto).
-      for _, server in ipairs(servers) do
-        vim.lsp.config(server, {
-          capabilities = capabilities,
-        })
-      end
-
-      -- EN: Custom configuration for Lua LSP to recognize Neovim globals.
-      --     workspace.library used to be set manually here; lazydev.nvim
-      --     (plugins/lazydev.lua) now fixes lspconfig's workspace management
-      --     for lua_ls automatically, so that override was removed.
-      -- ES: Antes se configuraba workspace.library manualmente aquí; ahora
-      --     lazydev.nvim (plugins/lazydev.lua) corrige automáticamente la
-      --     configuración de workspace de lspconfig para lua_ls, así que esa
-      --     sobrescritura se eliminó.
+      -- Custom configuration for Lua LSP to recognize Neovim globals.
+      --     lazydev.nvim (plugins/lazydev.lua) handles the workspace library.
       vim.lsp.config("lua_ls", {
-        capabilities = capabilities,
         settings = {
           Lua = {
             runtime = { version = "LuaJIT" },
             diagnostics = { globals = { "vim" } },
+            hint = { enable = true },
             telemetry = { enable = false },
           },
         },
       })
 
-      -- EN: Configure diagnostics display (virtual text, signs, underline, etc.).
-      -- ES: Configura la visualización de diagnósticos (texto virtual, signos, subrayado, etc.).
-      vim.diagnostic.config({
-        virtual_text = true,
-        signs = true,
-        update_in_insert = true,
-        underline = true,
-        severity_sort = true,
-        float = { border = "rounded" },
+      -- Schemas for JSON and YAML files.
+      local schemastore = require("schemastore")
+      vim.lsp.config("jsonls", {
+        settings = {
+          json = { schemas = schemastore.json.schemas(), validate = { enable = true } },
+        },
+      })
+      vim.lsp.config("yamlls", {
+        settings = {
+          yaml = {
+            schemaStore = { enable = false, url = "" }, -- SchemaStore.nvim provides them
+            schemas = schemastore.yaml.schemas(),
+          },
+        },
       })
 
-      -- EN: Keybindings for common LSP actions.
-      -- ES: Atajos de teclado para acciones comunes del LSP.
-      vim.keymap.set("n", "K", vim.lsp.buf.hover)
-      vim.keymap.set("n", "<leader>gd", vim.lsp.buf.definition)
-      vim.keymap.set("n", "<leader>gr", vim.lsp.buf.references)
-      vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action)
-      vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename)
-
-      -- EN: Adds rounded borders to floating LSP windows (hover and signature help).
-      --     Uses vim.lsp.config("*", ...) to apply globally to all servers,
-      --     replacing the deprecated vim.lsp.with() approach.
-      -- ES: Añade bordes redondeados a las ventanas flotantes del LSP (hover y ayuda de firma).
-      --     Usa vim.lsp.config("*", ...) para aplicarlo globalmente a todos los servidores,
-      --     reemplazando el uso obsoleto de vim.lsp.with().
-      vim.lsp.config("*", {
-        handlers = {
-          ["textDocument/hover"] = function(err, result, ctx, config)
-            config = vim.tbl_deep_extend("force", config or {}, { border = "rounded" })
-            vim.lsp.handlers.hover(err, result, ctx, config)
-          end,
-          ["textDocument/signatureHelp"] = function(err, result, ctx, config)
-            config = vim.tbl_deep_extend("force", config or {}, { border = "rounded" })
-            vim.lsp.handlers.signature_help(err, result, ctx, config)
-          end,
+      -- Inlay hints for Go and Rust (toggle them with <leader>uh).
+      vim.lsp.config("gopls", {
+        settings = {
+          gopls = {
+            hints = {
+              assignVariableTypes = true,
+              compositeLiteralFields = true,
+              parameterNames = true,
+              rangeVariableTypes = true,
+            },
+          },
         },
+      })
+
+      -- QML (Quickshell, weckt's shell): qmlls ships with qt6-declarative,
+      --     outside $PATH. Quickshell writes a .qmlls.ini next to the shell
+      --     with its import paths, so its types resolve too.
+      local qmlls = "/usr/lib/qt6/bin/qmlls"
+      if vim.fn.executable(qmlls) == 1 then
+        vim.lsp.config("qmlls", { cmd = { qmlls } })
+        vim.lsp.enable("qmlls")
+      end
+
+      -- Diagnostics: signs with icons, inline text only for the worst
+      --     problems, nothing updated while typing (less noise).
+      vim.diagnostic.config({
+        virtual_text = { prefix = "●", spacing = 2 },
+        signs = {
+          text = {
+            [vim.diagnostic.severity.ERROR] = " ",
+            [vim.diagnostic.severity.WARN] = " ",
+            [vim.diagnostic.severity.INFO] = " ",
+            [vim.diagnostic.severity.HINT] = " ",
+          },
+        },
+        update_in_insert = false,
+        underline = true,
+        severity_sort = true,
+        float = { border = "rounded", source = true },
+      })
+
+      -- Buffer-local keymaps once a server attaches. The old global ones
+      --     (<leader>gd/gr/ca/rn, K) are kept; Neovim's own defaults (grn,
+      --     gra, grr, gri, gO, [d, ]d) also work.
+      vim.api.nvim_create_autocmd("LspAttach", {
+        group = vim.api.nvim_create_augroup("weckt-lsp-attach", { clear = true }),
+        callback = function(event)
+          local map = function(keys, func, desc, mode)
+            vim.keymap.set(mode or "n", keys, func, { buffer = event.buf, desc = desc })
+          end
+          local telescope = require("telescope.builtin")
+
+          map("K", function() vim.lsp.buf.hover({ border = "rounded" }) end, "Hover documentation")
+          map("gd", telescope.lsp_definitions, "Go to definition")
+          map("gD", vim.lsp.buf.declaration, "Go to declaration")
+          map("gi", telescope.lsp_implementations, "Go to implementation")
+          map("gy", telescope.lsp_type_definitions, "Go to type definition")
+          map("<leader>gd", vim.lsp.buf.definition, "Go to definition")
+          map("<leader>gr", telescope.lsp_references, "References")
+          map("<leader>ca", vim.lsp.buf.code_action, "Code action", { "n", "v" })
+          map("<leader>rn", vim.lsp.buf.rename, "Rename symbol")
+          map("<leader>fd", telescope.lsp_document_symbols, "Document symbols")
+          map("<leader>fw", telescope.lsp_dynamic_workspace_symbols, "Workspace symbols")
+          map("<leader>e", vim.diagnostic.open_float, "Line diagnostics")
+          map("<C-k>", function() vim.lsp.buf.signature_help({ border = "rounded" }) end, "Signature help", "i")
+
+          local client = vim.lsp.get_client_by_id(event.data.client_id)
+          if client and client:supports_method("textDocument/inlayHint") then
+            map("<leader>uh", function()
+              local on = vim.lsp.inlay_hint.is_enabled({ bufnr = event.buf })
+              vim.lsp.inlay_hint.enable(not on, { bufnr = event.buf })
+            end, "Toggle inlay hints")
+          end
+
+          -- Highlight the other uses of the symbol under the cursor.
+          if client and client:supports_method("textDocument/documentHighlight") then
+            local group = vim.api.nvim_create_augroup("weckt-lsp-highlight-" .. event.buf, { clear = true })
+            vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
+              group = group,
+              buffer = event.buf,
+              callback = vim.lsp.buf.document_highlight,
+            })
+            vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI", "BufLeave" }, {
+              group = group,
+              buffer = event.buf,
+              callback = vim.lsp.buf.clear_references,
+            })
+          end
+        end,
       })
     end,
   },
 }
-

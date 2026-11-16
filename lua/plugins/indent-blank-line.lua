@@ -1,17 +1,14 @@
 return {
 	"lukas-reineke/indent-blankline.nvim",
 	config = function()
-		-- EN: Load and configure the IBL (Indent Blankline) plugin, which adds visual indent guides.
-		-- ES: Carga y configura el plugin IBL (Indent Blankline), que agrega guías visuales de indentación.
+		-- Load and configure the IBL (Indent Blankline) plugin, which adds visual indent guides.
 		require("ibl").setup({
 			indent = {
-				-- EN: Defines the character used for indentation guides (│ is a thin vertical line).
-				-- ES: Define el carácter usado para las guías de indentación (│ es una línea vertical delgada).
+				-- Defines the character used for indentation guides (│ is a thin vertical line).
 				char = "│",
 			},
 			scope = {
-				-- EN: Disables scope highlighting (highlighting the current code block).
-				-- ES: Desactiva el resaltado de alcance (resalta el bloque de código actual).
+				-- Disables scope highlighting (highlighting the current code block).
 				enabled = false,
 			},
 		})

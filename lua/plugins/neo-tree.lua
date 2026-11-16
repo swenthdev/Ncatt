@@ -1,15 +1,12 @@
 return {
   {
-    -- EN: Neo-tree: a modern and highly configurable file explorer for Neovim.
-    -- ES: Neo-tree: un explorador de archivos moderno y muy configurable para Neovim.
+    -- Neo-tree: a modern and highly configurable file explorer for Neovim.
     "nvim-neo-tree/neo-tree.nvim",
 
-    -- EN: Use the v3.x branch which includes the latest stable features.
-    -- ES: Usa la rama v3.x que incluye las funciones estables más recientes.
+    -- Use the v3.x branch which includes the latest stable features.
     branch = "v3.x",
 
-    -- EN: Key mappings to open Neo-tree in different modes.
-    -- ES: Atajos de teclado para abrir Neo-tree en distintos modos.
+    -- Key mappings to open Neo-tree in different modes.
     keys = {
       {
         "<C-n>",
@@ -18,30 +15,27 @@ return {
             action   = "focus",
             source   = "filesystem",
             position = "right",
-            dir      = vim.fn.getcwd(),  -- raíz del proyecto, no todo el filesystem (usa "gr" dentro del árbol para ir a "/")
-            reveal   = true,  -- ubica el archivo activo dentro del árbol si existe
+            dir      = vim.fn.getcwd(),  -- project root, not the whole filesystem (use "gr" inside the tree to go to "/")
+            reveal   = true,  -- locate the active file inside the tree if it exists
           })
         end,
         noremap = true,
         silent  = true,
-        desc    = "Neo-tree desde el proyecto",
+        desc    = "Neo-tree from the project root",
       },
       { "<leader>bf", ":Neotree buffers reveal float<CR>", noremap = true, silent = true },
     },
 
-    -- EN: Commands that can trigger the lazy-loading of this plugin.
-    -- ES: Comandos que pueden activar la carga diferida (lazy-loading) del plugin.
+    -- Commands that can trigger the lazy-loading of this plugin.
     cmd = { "Neotree", "NeoTreeReveal", "NeoTreeClose" },
 
-    -- EN: Required dependencies for Neo-tree to work properly.
-    -- ES: Dependencias necesarias para que Neo-tree funcione correctamente.
+    -- Required dependencies for Neo-tree to work properly.
     dependencies = {
-      "nvim-lua/plenary.nvim",          -- EN: Utility functions. / ES: Funciones utilitarias.
-      "nvim-tree/nvim-web-devicons",    -- EN: File icons. / ES: Íconos de archivos.
-      "MunifTanjim/nui.nvim",           -- EN: UI components. / ES: Componentes de interfaz.
+      "nvim-lua/plenary.nvim",          -- Utility functions.
+      "nvim-tree/nvim-web-devicons",    -- File icons.
+      "MunifTanjim/nui.nvim",           -- UI components.
       {
-        -- EN: Adds a visual window picker when opening files in splits.
-        -- ES: Añade un selector visual de ventanas al abrir archivos en divisiones.
+        -- Adds a visual window picker when opening files in splits.
         "s1n7ax/nvim-window-picker",
         version = "2.*",
         config = function()
@@ -59,12 +53,10 @@ return {
       },
     },
 
-    -- EN: Main plugin setup configuration.
-    -- ES: Configuración principal del plugin.
+    -- Main plugin setup configuration.
     config = function()
       require("neo-tree").setup({
-        -- EN: Displays source selector in the winbar.
-        -- ES: Muestra el selector de fuente en la barra de ventana.
+        -- Displays source selector in the winbar.
         source_selector = {
           winbar = true,
           sources = {
@@ -74,8 +66,7 @@ return {
           },
         },
 
-        -- EN: General behavior settings.
-        -- ES: Configuraciones generales del comportamiento.
+        -- General behavior settings.
         close_if_last_window = false,
         popup_border_style = "rounded",
         enable_git_status = true,
@@ -83,8 +74,7 @@ return {
         open_files_do_not_replace_types = { "terminal", "trouble", "qf" },
         sort_case_insensitive = false,
 
-        -- EN: Component appearance and icons.
-        -- ES: Apariencia e íconos de los componentes.
+        -- Component appearance and icons.
         default_component_configs = {
           container = { enable_character_fade = true },
           indent = {
@@ -127,8 +117,7 @@ return {
           symlink_target = { enabled = false },
         },
 
-        -- EN: Configuration of Neo-tree main window.
-        -- ES: Configuración de la ventana principal de Neo-tree.
+        -- Configuration of Neo-tree main window.
         
         window = {
           position = "right",
@@ -165,8 +154,7 @@ return {
           },
         },
 
-        -- EN: Settings specific to the filesystem explorer.
-        -- ES: Configuración específica del explorador de archivos.
+        -- Settings specific to the filesystem explorer.
         
         filesystem = {
           filtered_items = {
@@ -175,13 +163,13 @@ return {
             hide_gitignored = false,
             hide_hidden = true,
           },
-          -- Abre el árbol en la ubicación del archivo activo al revelar
+          -- Open the tree at the active file's location when revealing
           follow_current_file = { enabled = true, leave_dirs_open = true },
-          -- Permite navegar hasta / usando <bs> repetidamente
-          navigate_from_cwd = false,  -- false = navega desde la raíz del árbol, no del cwd
+          -- Lets <bs> navigate up repeatedly, all the way to /
+          navigate_from_cwd = false,  -- false = navigate from the tree root, not the cwd
           group_empty_dirs = false,
           hijack_netrw_behavior = "open_default",
-          use_libuv_file_watcher = true,  -- detecta cambios en disco en tiempo real
+          use_libuv_file_watcher = true,  -- picks up changes on disk in real time
           window = {
             mappings = {
               ["<bs>"] = "navigate_up",
@@ -194,7 +182,7 @@ return {
               ["<c-x>"] = "clear_filter",
               ["[g"] = "prev_git_modified",
               ["]g"] = "next_git_modified",
-              -- Ir directo a la raíz del sistema
+              -- Jump straight to the system root
               ["gr"] = function(state)
                 require("neo-tree.command").execute({
                   action = "focus",
@@ -220,8 +208,7 @@ return {
           },
         },
 
-        -- EN: Configuration for buffer source in Neo-tree.
-        -- ES: Configuración para el origen de buffers en Neo-tree.
+        -- Configuration for buffer source in Neo-tree.
 
         buffers = {
           follow_current_file = { enabled = true, leave_dirs_open = false },
@@ -243,8 +230,7 @@ return {
           },
         },
 
-        -- EN: Git status integration and floating window configuration.
-        -- ES: Integración con estado de Git y configuración de ventana flotante.
+        -- Git status integration and floating window configuration.
 
         git_status = {
           window = {

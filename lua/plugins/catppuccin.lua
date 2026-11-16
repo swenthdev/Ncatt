@@ -5,48 +5,39 @@ return {
     name = "catppuccin",
     priority = 1000,
     config = function()
-      -- EN: Load and configure the Catppuccin colorscheme with preferred options.
-      -- ES: Carga y configura el esquema de colores Catppuccin con las opciones preferidas.
+      -- Load and configure the Catppuccin colorscheme with preferred options.
       require("catppuccin").setup({
-        -- EN: Automatically detect light or dark mode and apply the corresponding flavor.
-        -- ES: Detecta automáticamente el modo claro u oscuro y aplica el estilo correspondiente.
+        -- Automatically detect light or dark mode and apply the corresponding flavor.
         flavour = "auto",
 
-        -- EN: Define the specific Catppuccin flavors for light and dark backgrounds.
-        -- ES: Define los sabores específicos de Catppuccin para fondos claros y oscuros.
+        -- Define the specific Catppuccin flavors for light and dark backgrounds.
         background = {
           light = "latte",
           dark = "mocha",
         },
 
-        -- EN: Disable transparency for the background (set to true if you use a transparent terminal).
-        -- ES: Desactiva la transparencia del fondo (ajusta a true si usas una terminal transparente).
+        -- Disable transparency for the background (set to true if you use a transparent terminal).
         transparent_background = false,
 
-        -- EN: Hide end-of-buffer symbols (like ~ at the end of files).
-        -- ES: Oculta los símbolos al final del buffer (como ~ al final de los archivos).
+        -- Hide end-of-buffer symbols (like ~ at the end of files).
         show_end_of_buffer = false,
 
-        -- EN: Disable terminal color overrides.
-        -- ES: Desactiva la sobrescritura de colores de la terminal.
+        -- Disable terminal color overrides.
         term_colors = false,
 
-        -- EN: Option to dim inactive windows for better focus.
-        -- ES: Opción para oscurecer las ventanas inactivas y mejorar el enfoque.
+        -- Option to dim inactive windows for better focus.
         dim_inactive = {
           enabled = false,
           shade = "dark",
           percentage = 0.15,
         },
 
-        -- EN: Global style toggles for font decorations.
-        -- ES: Configuraciones globales de estilo para decoraciones de texto.
+        -- Global style toggles for font decorations.
         no_italic = false,
         no_bold = false,
         no_underline = false,
 
-        -- EN: Define individual text style preferences for syntax groups.
-        -- ES: Define las preferencias de estilo de texto para los grupos de sintaxis.
+        -- Define individual text style preferences for syntax groups.
         styles = {
           comments = { "italic" },
           conditionals = { "italic" },
@@ -62,55 +53,37 @@ return {
           operators = {},
         },
 
-        -- EN: Optional overrides for specific colors.
-        -- ES: Sobrescrituras opcionales para colores específicos.
+        -- Optional overrides for specific colors.
         color_overrides = {},
 
-        -- EN: Define custom highlights (empty by default).
-        -- ES: Define resaltados personalizados (vacío por defecto).
+        -- Define custom highlights (empty by default).
         custom_highlights = {},
 
-        -- EN: Enable default integrations with other plugins. Renamed from
+        -- Enable default integrations with other plugins. Renamed from
         --     `default_integrations` upstream; the old name is now silently
         --     ignored (harmless here since the new option also defaults to true).
-        -- ES: Habilita las integraciones por defecto con otros plugins. Renombrado
-        --     desde `default_integrations` en el plugin; el nombre viejo ahora se
-        --     ignora silenciosamente (inofensivo aquí porque la nueva opción
-        --     también es true por defecto).
         auto_integrations = true,
 
-        -- EN: Configure integrations with specific plugins.
-        -- ES: Configura las integraciones con plugins específicos.
+        -- Configure integrations with specific plugins.
         integrations = {
-          cmp = true,         -- EN: Enable integration with nvim-cmp (autocompletion)
-                              -- ES: Habilita la integración con nvim-cmp (autocompletado)
+          cmp = true,         -- Enable integration with nvim-cmp (autocompletion)
 
-          gitsigns = true,    -- EN: Integrate Git status signs
-                              -- ES: Integra los signos de estado de Git
+          gitsigns = true,    -- Integrate Git status signs
 
-          nvimtree = true,    -- EN: Apply theme colors to nvim-tree
-                              -- ES: Aplica los colores del tema a nvim-tree
+          nvimtree = true,    -- Apply theme colors to nvim-tree
 
-          treesitter = true,  -- EN: Enable TreeSitter syntax highlighting integration
-                              -- ES: Habilita la integración con el resaltado de sintaxis de TreeSitter
+          treesitter = true,  -- Enable TreeSitter syntax highlighting integration
 
-          neotree = true,     -- EN: Enable Catppuccin colors for Neo-tree
-                              -- ES: Habilita los colores de Catppuccin para Neo-tree
+          neotree = true,     -- Enable Catppuccin colors for Neo-tree
 
-          notify = false,     -- EN: Disable integration with nvim-notify
-                              -- ES: Desactiva la integración con nvim-notify
+          notify = false,     -- Disable integration with nvim-notify
 
-          mini = {            -- EN: Integration for Mini.nvim modules
-                              -- ES: Integración para los módulos de Mini.nvim
+          mini = {            -- Integration for Mini.nvim modules
             enabled = true,
             indentscope_color = "",
           },
         },
       })
-
-      -- EN: Apply the Catppuccin colorscheme after setup.
-      -- ES: Aplica el esquema de colores Catppuccin después de configurarlo.
-      vim.cmd.colorscheme "catppuccin"
     end
   }
 }
