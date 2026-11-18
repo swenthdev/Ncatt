@@ -156,8 +156,18 @@ return {
         { fg = palette.blue,     bg = active_bg })
     end
 
-    require("bufferline").setup({
+    -- weckt: a new table on every setup: bufferline keeps and mutates the
+    --     one it gets (the highlights function became a fixed table, so a
+    --     second setup brought back the old theme's colours)
+    local ok_ctp, ctp_bufferline = pcall(require, "catppuccin.special.bufferline")
+    local function make_opts()
+    local opts = {
       options = {
+        -- weckt: bufferline's groups are set as "default" while themable,
+        --     so a later setup could never replace the colours of the
+        --     first one (a fresh start kept Mocha's in Latte); the colours
+        --     come from catppuccin below instead
+        themable = false,
         -- Display mode: "buffers" shows open buffers, "tabs" shows vim tabs.
         mode = "buffers",
 
@@ -243,17 +253,35 @@ return {
         -- Sort buffers so that the most recently opened one appears after the current.
         sort_by = "insert_after_current",
       },
-    })
+    }
+    -- every bufferline group from the active Catppuccin flavour (worked out
+    --     again on each theme change); bufferline's own derived colours came
+    --     out near black on Latte after a live switch. The custom groups
+    --     below still win.
+    if ok_ctp then
+      opts.highlights = ctp_bufferline.get_theme()
+    end
+    return opts
+    end
+    require("bufferline").setup(make_opts())
 
     -- Apply custom highlights immediately after bufferline setup.
     apply_bufferline_highlights()
 
-    -- Re-apply highlights on every colorscheme change
-    --     (catppuccin flavours or any other scheme).
-    vim.api.nvim_create_autocmd("ColorScheme", {
-      pattern  = "*",
-      callback = apply_bufferline_highlights,
-    })
+    -- weckt: on every colorscheme change bufferline is set up again: it
+    --     works its derived colours and icon highlights out at setup, so a
+    --     live Mocha <-> Latte switch left the tabs and icons in the old
+    --     theme. Last in theme-sync's order: it uses the refreshed icons.
+    require("theme-sync").on("bufferline", function()
+      require("bufferline.highlights").reset_icon_hl_cache()
+      require("bufferline").setup(make_opts())
+      apply_bufferline_highlights()
+      -- the icon groups are made again on the next redraw: re-apply after it
+      vim.schedule(function()
+        pcall(vim.cmd.redrawtabline)
+        apply_bufferline_highlights()
+      end)
+    end, 90)
 
     -- Re-apply highlights when a new buffer is added. DevIcon highlight groups
     --     are created lazily, so they may not exist on the first call.

@@ -13,6 +13,9 @@ vim.opt.rtp:prepend(lazypath)
 
 require("vim-options")
 
+-- weckt: every component follows colorscheme changes (lua/theme-sync.lua)
+require("theme-sync")
+
 -- weckt-theme writes this file with vim.o.background / vim.g.weckt_colorscheme
 -- on every theme change. Must run before lazy.setup() so plugins see it.
 local flavor_file = vim.fn.stdpath("config") .. "/flavor.lua"

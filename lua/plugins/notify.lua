@@ -29,25 +29,31 @@ return {
     })
 
     -- Load the active weckt palette for consistent styling.
-    local colors = require('weckt-palette')
+    -- weckt: the severity colours follow the theme (theme-sync re-applies
+    --     them after every colorscheme change)
+    local function apply_notify_hl()
+      local colors = require('weckt-palette')
 
-    -- Define highlight groups for notification borders by severity.
-    vim.api.nvim_set_hl(0, "NotifyERRORBorder", { fg = colors.red, bg = colors.base })
-    vim.api.nvim_set_hl(0, "NotifyWARNBorder",  { fg = colors.yellow, bg = colors.base })
-    vim.api.nvim_set_hl(0, "NotifyINFOBorder",  { fg = colors.green, bg = colors.base })
-    vim.api.nvim_set_hl(0, "NotifyDEBUGBorder", { fg = colors.teal, bg = colors.base })
+      -- Define highlight groups for notification borders by severity.
+      vim.api.nvim_set_hl(0, "NotifyERRORBorder", { fg = colors.red, bg = colors.base })
+      vim.api.nvim_set_hl(0, "NotifyWARNBorder",  { fg = colors.yellow, bg = colors.base })
+      vim.api.nvim_set_hl(0, "NotifyINFOBorder",  { fg = colors.green, bg = colors.base })
+      vim.api.nvim_set_hl(0, "NotifyDEBUGBorder", { fg = colors.teal, bg = colors.base })
 
-    -- Define colors for notification titles by severity.
-    vim.api.nvim_set_hl(0, "NotifyERRORTitle", { fg = colors.red })
-    vim.api.nvim_set_hl(0, "NotifyWARNTitle",  { fg = colors.yellow })
-    vim.api.nvim_set_hl(0, "NotifyINFOTitle",  { fg = colors.green })
-    vim.api.nvim_set_hl(0, "NotifyDEBUGTitle", { fg = colors.teal })
+      -- Define colors for notification titles by severity.
+      vim.api.nvim_set_hl(0, "NotifyERRORTitle", { fg = colors.red })
+      vim.api.nvim_set_hl(0, "NotifyWARNTitle",  { fg = colors.yellow })
+      vim.api.nvim_set_hl(0, "NotifyINFOTitle",  { fg = colors.green })
+      vim.api.nvim_set_hl(0, "NotifyDEBUGTitle", { fg = colors.teal })
 
-    -- Define text color for notification bodies.
-    vim.api.nvim_set_hl(0, "NotifyERRORBody", { fg = colors.text })
-    vim.api.nvim_set_hl(0, "NotifyWARNBody",  { fg = colors.text })
-    vim.api.nvim_set_hl(0, "NotifyINFOBody",  { fg = colors.text })
-    vim.api.nvim_set_hl(0, "NotifyDEBUGBody", { fg = colors.text })
+      -- Define text color for notification bodies.
+      vim.api.nvim_set_hl(0, "NotifyERRORBody", { fg = colors.text })
+      vim.api.nvim_set_hl(0, "NotifyWARNBody",  { fg = colors.text })
+      vim.api.nvim_set_hl(0, "NotifyINFOBody",  { fg = colors.text })
+      vim.api.nvim_set_hl(0, "NotifyDEBUGBody", { fg = colors.text })
+    end
+    apply_notify_hl()
+    require("theme-sync").on("notify", apply_notify_hl, 70)
 
     -- Override the LSP "window/showMessage" handler to display messages via notify.
     vim.lsp.handlers["window/showMessage"] = function(_, method, params, _)
