@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Ncatt: configuración modular de Neovim en Lua con lazy.nvim, LSP, Telescope, Neo-tree, DAP y Catppuccin que sigue tu tema." />
+  <meta name="theme-color" content="#1e1e2e" />
+  <link rel="canonical" href="https://ncatt.kooltrack.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ncatt · Documentación" />
+  <meta property="og:description" content="Configuración modular de Neovim en Lua: LSP, Telescope, DAP y Catppuccin en vivo." />
+  <meta property="og:url" content="https://ncatt.kooltrack.com/" />
+  <meta property="og:image" content="https://ncatt.kooltrack.com/assets/ncatt-mocha.png" />
+  <title>Ncatt · Documentación</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/ncatt-icon-color.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Montserrat+Alternates:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+  <script>
+    // Apply saved theme/language before first paint (no flash).
+    (function () {
+      try {
+        var p = JSON.parse(localStorage.getItem("ncatt-docs") || "{}");
+        var light = p.theme ? p.theme === "latte" : matchMedia("(prefers-color-scheme: light)").matches;
+        if (light) document.documentElement.classList.add("latte");
+        if (p.lang === "en") {
+          document.documentElement.lang = "en";
+          document.documentElement.dataset.lang = "en";
+        }
+      } catch (_) { }
+    })();
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#contenido">
+    <span class="es">Saltar al contenido</span><span class="en">Skip to content</span>
+  </a>
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <button class="icon-btn menu-btn" type="button" aria-label="Menu" aria-controls="sidebar" aria-expanded="false">
+      <i class="bx bx-menu"></i>
+    </button>
+
+    <a class="brand" href="#inicio" aria-label="Ncatt">
+      <img class="brand-mark" src="./assets/ncatt-icon-color.svg" width="34" height="34" alt="" />
+      <span class="brand-name">Ncatt</span>
+      <span class="brand-tag">docs</span>
+    </a>
+
+    <div class="search" role="search">
+      <i class="bx bx-search" aria-hidden="true"></i>
+      <input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="Buscar…"
+        data-ph-es="Buscar en la documentación…" data-ph-en="Search the docs…" aria-label="Buscar" />
+      <kbd class="search-hint" aria-hidden="true">/</kbd>
+      <div class="search-results" role="listbox" hidden></div>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="pill-btn lang-btn" type="button" aria-label="Cambiar idioma / Switch language">
+        <i class="bx bx-globe"></i><span class="es">EN</span><span class="en">ES</span>
+      </button>
+      <button class="icon-btn theme-btn" type="button" aria-label="Mocha / Latte">
+        <i class="bx bxs-moon i-dark"></i><i class="bx bxs-sun i-light"></i>
+      </button>
+      <a class="icon-btn" href="https://github.com/swenthdev/Ncatt" target="_blank" rel="noopener noreferrer"
+        aria-label="GitHub">
+        <i class="bx bxl-github"></i>
+      </a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <nav aria-label="Secciones">
+        <p class="nav-group"><span class="es">Empezar</span><span class="en">Getting started</span></p>
+        <a href="#inicio"><i class="bx bx-home-alt-2"></i><span class="es">Inicio</span><span class="en">Home</span></a>
+        <a href="#caracteristicas"><i class="bx bx-star"></i><span class="es">Características</span><span
+            class="en">Features</span></a>
+        <a href="#capturas"><i class="bx bx-image"></i><span class="es">Capturas</span><span
+            class="en">Screenshots</span></a>
+        <a href="#requisitos"><i class="bx bx-list-check"></i><span class="es">Requisitos</span><span
+            class="en">Requirements</span></a>
+        <a href="#instalacion"><i class="bx bx-download"></i><span class="es">Instalación</span><span
+            class="en">Installation</span></a>
+
+        <p class="nav-group"><span class="es">Cómo funciona</span><span class="en">How it works</span></p>
+        <a href="#arranque"><i class="bx bx-rocket"></i><span class="es">Flujo de arranque</span><span
+            class="en">Startup flow</span></a>
+        <a href="#estructura"><i class="bx bx-folder-open"></i><span class="es">Estructura</span><span
+            class="en">Structure</span></a>
+        <a href="#tema"><i class="bx bx-palette"></i><span class="es">Tema</span><span class="en">Theme</span></a>
+        <a href="#plugins"><i class="bx bx-extension"></i>Plugins</a>
+
+        <p class="nav-group"><span class="es">Desarrollo</span><span class="en">Development</span></p>
+        <a href="#lsp"><i class="bx bx-code-alt"></i><span class="es">LSP y lenguajes</span><span class="en">LSP &amp;
+            languages</span></a>
+        <a href="#formateo"><i class="bx bx-paint-roll"></i><span class="es">Formateo</span><span
+            class="en">Formatting</span></a>
+        <a href="#depuracion"><i class="bx bx-bug"></i><span class="es">Depuración</span><span
+            class="en">Debugging</span></a>
+        <a href="#atajos"><i class="bx bx-command"></i><span class="es">Atajos</span><span class="en">Keymaps</span></a>
+
+        <p class="nav-group"><span class="es">Más</span><span class="en">More</span></p>
+        <a href="#personalizar"><i class="bx bx-slider-alt"></i><span class="es">Personalizar</span><span
+            class="en">Customize</span></a>
+        <a href="#problemas"><i class="bx bx-wrench"></i><span class="es">Solución de problemas</span><span
+            class="en">Troubleshooting</span></a>
+        <a href="#licencia"><i class="bx bx-file"></i><span class="es">Licencia</span><span
+            class="en">License</span></a>
+      </nav>
+    </aside>
+    <div class="sidebar-backdrop" hidden></div>
+
+    <!-- Content -->
+    <main class="content" id="contenido">
+
+      <!-- Hero -->
+      <section class="hero" id="inicio">
+        <div class="hero-text">
+          <p class="eyebrow"><i class="bx bx-moon"></i> Neovim · Lua · lazy.nvim</p>
+          <h1>
+            <span class="es">Un Neovim que <em>entiendes</em>, modificas y haces tuyo.</span>
+            <span class="en">A Neovim you <em>understand</em>, tweak and make your own.</span>
+          </h1>
+          <p class="lead">
+            <span class="es">Ncatt es una configuración modular de Neovim escrita en Lua: LSP para más de 20 lenguajes,
+              búsqueda con Telescope, depuración con DAP, herramientas Git y un tema Catppuccin que cambia en vivo entre
+              Mocha y Latte.</span>
+            <span class="en">Ncatt is a modular Neovim configuration written in Lua: LSP for 20+ languages, Telescope
+              search, DAP debugging, Git tooling and a Catppuccin theme that switches live between Mocha and
+              Latte.</span>
+          </p>
+
+          <div class="code-block hero-install">
+            <div class="code-head"><span>bash</span><button class="copy-btn" type="button"
+                aria-label="Copiar"><i class="bx bx-copy"></i></button></div>
+            <pre><code><span class="tok-c">$</span> git clone https://github.com/swenthdev/Ncatt.git ~/.config/nvim
+<span class="tok-c">$</span> nvim</code></pre>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#instalacion"><i class="bx bx-rocket"></i><span class="es">Empezar</span><span
+                class="en">Get started</span></a>
+            <a class="btn btn-ghost" href="https://github.com/swenthdev/Ncatt" target="_blank"
+              rel="noopener noreferrer"><i class="bx bxl-github"></i><span class="es">Ver en GitHub</span><span
+                class="en">View on GitHub</span></a>
+          </div>
+
+          <ul class="hero-stats">
+            <li><strong>40+</strong><span class="es">plugins</span><span class="en">plugins</span></li>
+            <li><strong>21</strong><span class="es">servidores LSP</span><span class="en">LSP servers</span></li>
+            <li><strong>0.11.3+</strong>Neovim</li>
+          </ul>
+        </div>
+
+        <figure class="window hero-shot">
+          <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/.config/nvim — nvim</span></div>
+          <img class="shot-mocha" src="./assets/ncatt-mocha.png" width="1836" height="1080"
+            alt="Ncatt con el tema Catppuccin Mocha" />
+          <img class="shot-latte" src="./assets/ncatt-latte.png" width="1836" height="1080"
+            alt="Ncatt con el tema Catppuccin Latte" />
+        </figure>
+      </section>
+
+      <!-- Features -->
+      <section id="caracteristicas" class="doc-section">
+        <h2><span class="es">Características</span><span class="en">Features</span></h2>
+        <p>
+          <span class="es">Cada área vive en su propio archivo dentro de <code>lua/plugins/</code> y la mayoría carga
+            bajo demanda, así que el arranque se mantiene rápido.</span>
+          <span class="en">Each area lives in its own file inside <code>lua/plugins/</code> and most of it loads on
+            demand, so startup stays fast.</span>
+        </p>
+        <div class="feature-grid">
+          <article class="feature" style="--c: var(--blue)">
+            <i class="bx bx-code-curly"></i>
+            <h3>LSP</h3>
+            <p><span class="es">Mason instala los servidores; atajos al conectar, inlay hints, resaltado del símbolo y
+                esquemas JSON/YAML.</span><span class="en">Mason installs the servers; on-attach keymaps, inlay hints,
+                symbol highlight and JSON/YAML schemas.</span></p>
+          </article>
+          <article class="feature" style="--c: var(--mauve)">
+            <i class="bx bx-search-alt"></i>
+            <h3>Telescope</h3>
+            <p><span class="es">Archivos, texto, símbolos, diagnósticos y cambios de Git con el ordenador nativo
+                fzf.</span><span class="en">Files, text, symbols, diagnostics and Git changes with the native fzf
+                sorter.</span></p>
+          </article>
+          <article class="feature" style="--c: var(--green)">
+            <i class="bx bx-paint-roll"></i>
+            <h3><span class="es">Formateo</span><span class="en">Formatting</span></h3>
+            <p><span class="es"><code>conform.nvim</code> con un formateador por lenguaje; el formateo al guardar es
+                opcional.</span><span class="en"><code>conform.nvim</code> with a formatter per language; format on save
+                is opt-in.</span></p>
+          </article>
+          <article class="feature" style="--c: var(--red)">
+            <i class="bx bx-bug"></i>
+            <h3><span class="es">Depuración</span><span class="en">Debugging</span></h3>
+            <p><span class="es"><code>nvim-dap</code> con interfaz para Go, Python, C/C++/Rust y Node.</span><span
+                class="en"><code>nvim-dap</code> with a UI for Go, Python, C/C++/Rust and Node.</span></p>
+          </article>
+          <article class="feature" style="--c: var(--peach)">
+            <i class="bx bx-git-branch"></i>
+            <h3>Git</h3>
+            <p><span class="es">Gitsigns, Fugitive, Diffview y LazyGit para revisar, preparar y comparar
+                cambios.</span><span class="en">Gitsigns, Fugitive, Diffview and LazyGit to review, stage and compare
+                changes.</span></p>
+          </article>
+          <article class="feature" style="--c: var(--yellow)">
+            <i class="bx bx-palette"></i>
+            <h3><span class="es">Tema en vivo</span><span class="en">Live theme</span></h3>
+            <p><span class="es">Catppuccin Mocha ↔ Latte sin reiniciar: cada componente se repinta al cambiar el
+                tema.</span><span class="en">Catppuccin Mocha ↔ Latte without restarting: every component repaints when
+                the theme changes.</span></p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Screenshots -->
+      <section id="capturas" class="doc-section">
+        <h2><span class="es">Capturas</span><span class="en">Screenshots</span></h2>
+        <p>
+          <span class="es">Las imágenes siguen el tema de esta página: cambia a Latte con el botón
+            <i class="bx bxs-sun"></i> de arriba para verlas en claro.</span>
+          <span class="en">The images follow this page's theme: switch to Latte with the
+            <i class="bx bxs-sun"></i> button above to see them in light mode.</span>
+        </p>
+        <div class="tabs" role="tablist">
+          <button class="tab active" type="button" role="tab" aria-selected="true" data-shot="ncatt">
+            <span class="es">Inicio</span><span class="en">Dashboard</span></button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-shot="neo-tree">Neo-tree</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-shot="split">Splits</button>
+        </div>
+        <figure class="window gallery">
+          <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span class="gallery-title">nvim</span></div>
+          <img class="shot-mocha" data-flavor="mocha" src="./assets/ncatt-mocha.png" width="1836" height="1080"
+            loading="lazy" alt="Captura de Ncatt (Mocha)" />
+          <img class="shot-latte" data-flavor="latte" src="./assets/ncatt-latte.png" width="1836" height="1080"
+            loading="lazy" alt="Captura de Ncatt (Latte)" />
+        </figure>
+      </section>
+
+      <!-- Requirements -->
+      <section id="requisitos" class="doc-section">
+        <h2><span class="es">Requisitos</span><span class="en">Requirements</span></h2>
+        <ul class="check-list">
+          <li><strong>Neovim 0.11.3+</strong> — <span class="es">usa <code>vim.lsp.config()</code> y
+              <code>vim.lsp.enable()</code>.</span><span class="en">uses <code>vim.lsp.config()</code> and
+              <code>vim.lsp.enable()</code>.</span></li>
+          <li><code>git</code>, <code>node</code> &amp; <code>npm</code> — <span class="es">para clonar plugins e
+              instalar servidores.</span><span class="en">to clone plugins and install servers.</span></li>
+          <li><code>ripgrep</code> &amp; <code>fd</code> — <span class="es">búsqueda rápida en Telescope.</span><span
+              class="en">fast Telescope search.</span></li>
+          <li><code>unzip</code>, <code>make</code> <span class="es">y un compilador de C</span><span class="en">and a C
+              compiler</span> — <span class="es">parsers de Treesitter y fzf-native.</span><span class="en">Treesitter
+              parsers and fzf-native.</span></li>
+          <li><span class="es">Una <a href="https://www.nerdfonts.com/" target="_blank" rel="noopener noreferrer">Nerd
+                Font</a> en tu terminal para los iconos.</span><span class="en">A <a href="https://www.nerdfonts.com/"
+                target="_blank" rel="noopener noreferrer">Nerd Font</a> in your terminal for the icons.</span></li>
+          <li class="optional"><code>lazygit</code> — <span class="es">opcional.</span><span
+              class="en">optional.</span></li>
+        </ul>
+        <div class="code-block">
+          <div class="code-head"><span>Arch Linux</span><button class="copy-btn" type="button"
+              aria-label="Copiar"><i class="bx bx-copy"></i></button></div>
+          <pre><code><span class="tok-c">$</span> sudo pacman -S --needed neovim git nodejs npm ripgrep fd unzip make gcc lazygit</code></pre>
+        </div>
+      </section>
+
+      <!-- Installation -->
+      <section id="instalacion" class="doc-section">
+        <h2><span class="es">Instalación</span><span class="en">Installation</span></h2>
+        <ol class="steps">
+          <li>
+            <h3><span class="es">Respalda tu configuración actual</span><span class="en">Back up your current
+                config</span></h3>
+            <p><span class="es">Si ya usas Neovim, guarda tu configuración y sus datos antes de seguir.</span><span
+                class="en">If you already use Neovim, save your config and its data before going on.</span></p>
+            <div class="code-block">
+              <div class="code-head"><span>bash</span><button class="copy-btn" type="button"
+                  aria-label="Copiar"><i class="bx bx-copy"></i></button></div>
+              <pre><code><span class="tok-c">$</span> mv ~/.config/nvim ~/.config/nvim.bak
+<span class="tok-c">$</span> mv ~/.local/share/nvim ~/.local/share/nvim.bak</code></pre>
+            </div>
+          </li>
+          <li>
+            <h3><span class="es">Clona Ncatt</span><span class="en">Clone Ncatt</span></h3>
+            <div class="code-block">
+              <div class="code-head"><span>bash</span><button class="copy-btn" type="button"
+                  aria-label="Copiar"><i class="bx bx-copy"></i></button></div>
+              <pre><code><span class="tok-c">$</span> git clone https://github.com/swenthdev/Ncatt.git ~/.config/nvim</code></pre>
+            </div>
+          </li>
+          <li>
+            <h3><span class="es">Abre Neovim</span><span class="en">Open Neovim</span></h3>
+            <p><span class="es">En el primer arranque <code>lazy.nvim</code> se clona solo e instala los plugins; Mason
+                instala después los servidores LSP y los formateadores. Espera a que termine.</span><span
+                class="en">On first start <code>lazy.nvim</code> clones itself and installs the plugins; Mason then
+                installs the LSP servers and formatters. Let it finish.</span></p>
+            <div class="code-block">
+              <div class="code-head"><span>bash</span><button class="copy-btn" type="button"
+                  aria-label="Copiar"><i class="bx bx-copy"></i></button></div>
+              <pre><code><span class="tok-c">$</span> nvim</code></pre>
+            </div>
+          </li>
+          <li>
+            <h3><span class="es">Sincroniza y verifica</span><span class="en">Sync and check</span></h3>
+            <p><span class="es">Si algo quedó a medias, sincroniza los plugins y revisa la salud del editor.</span><span
+                class="en">If something was left half done, sync the plugins and check the editor's health.</span></p>
+            <div class="code-block">
+              <div class="code-head"><span>vim</span><button class="copy-btn" type="button"
+                  aria-label="Copiar"><i class="bx bx-copy"></i></button></div>
+              <pre><code>:Lazy sync
+:checkhealth</code></pre>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Startup flow -->
+      <section id="arranque" class="doc-section">
+        <h2><span class="es">Flujo de arranque</span><span class="en">Startup flow</span></h2>
+        <p><span class="es">Todo empieza en <code>init.lua</code>. Este es el orden exacto en que se carga
+            Ncatt:</span><span class="en">Everything starts in <code>init.lua</code>. This is the exact order Ncatt
+            loads in:</span></p>
+        <ol class="flow">
+          <li style="--c: var(--mauve)">
+            <code>init.lua</code>
+            <p><span class="es">Busca <code>lazy.nvim</code> y, si no existe, lo clona (rama
+                <code>stable</code>).</span><span class="en">Looks for <code>lazy.nvim</code> and clones it
+                (<code>stable</code> branch) if it is missing.</span></p>
+          </li>
+          <li style="--c: var(--blue)">
+            <code>vim-options.lua</code>
+            <p><span class="es">Opciones base: indentación de 2 espacios, líder <kbd>Space</kbd>, portapapeles del
+                sistema, undo persistente y atajos principales.</span><span class="en">Base options: 2-space indent,
+                <kbd>Space</kbd> leader, system clipboard, persistent undo and core keymaps.</span></p>
+          </li>
+          <li style="--c: var(--teal)">
+            <code>theme-sync.lua</code>
+            <p><span class="es">Registra los refrescadores que repintan cada componente tras un
+                <code>ColorScheme</code>.</span><span class="en">Registers the refreshers that repaint every component
+                after a <code>ColorScheme</code>.</span></p>
+          </li>
+          <li style="--c: var(--yellow)">
+            <code>flavor.lua</code>
+            <p><span class="es">Opcional. Fija <code>background</code> y el colorscheme antes de cargar los
+                plugins.</span><span class="en">Optional. Sets <code>background</code> and the colorscheme before the
+                plugins load.</span></p>
+          </li>
+          <li style="--c: var(--peach)">
+            <code>lazy.setup("plugins")</code>
+            <p><span class="es">Lee cada archivo de <code>lua/plugins/</code>; comprueba actualizaciones en segundo
+                plano.</span><span class="en">Reads every file in <code>lua/plugins/</code>; checks for updates in the
+                background.</span></p>
+          </li>
+          <li style="--c: var(--green)">
+            <code>colorscheme</code>
+            <p><span class="es">Aplica Catppuccin (o el de <code>flavor.lua</code>) y el color del número de línea
+                actual.</span><span class="en">Applies Catppuccin (or the one from <code>flavor.lua</code>) and the
+                current line number colour.</span></p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Structure -->
+      <section id="estructura" class="doc-section">
+        <h2><span class="es">Estructura</span><span class="en">Structure</span></h2>
+        <div class="tree" aria-label="Árbol de archivos">
+          <div><i class="bx bxs-folder"></i>~/.config/nvim</div>
+          <div class="l1"><i class="bx bx-file"></i><b>init.lua</b><em><span class="es">arranque y
+                lazy.nvim</span><span class="en">bootstrap and lazy.nvim</span></em></div>
+          <div class="l1"><i class="bx bx-file"></i><b>flavor.lua</b><em><span class="es">tema escrito por el
+                sistema (opcional)</span><span class="en">theme written by the system (optional)</span></em></div>
+          <div class="l1"><i class="bx bxs-folder"></i>lua/</div>
+          <div class="l2"><i class="bx bx-file"></i><b>vim-options.lua</b><em><span class="es">opciones y atajos
+                base</span><span class="en">core options and keymaps</span></em></div>
+          <div class="l2"><i class="bx bx-file"></i><b>theme-sync.lua</b><em><span class="es">repinta todo al
+                cambiar de tema</span><span class="en">repaints everything on theme change</span></em></div>
+          <div class="l2"><i class="bx bx-file"></i><b>weckt-palette.lua</b><em><span class="es">paleta del sabor
+                activo</span><span class="en">palette of the active flavour</span></em></div>
+          <div class="l2"><i class="bx bxs-folder"></i>plugins/<em><span class="es">un archivo por plugin o
+                área</span><span class="en">one file per plugin or area</span></em></div>
+          <div class="l1"><i class="bx bxs-folder"></i>queries/markdown/<em><span class="es">inyecciones de
+                Treesitter</span><span class="en">Treesitter injections</span></em></div>
+          <div class="l1"><i class="bx bxs-folder"></i>docs/<em><span class="es">esta documentación</span><span
+                class="en">these docs</span></em></div>
+          <div class="l1"><i class="bx bxs-folder"></i>imgs/<em><span class="es">capturas</span><span
+                class="en">screenshots</span></em></div>
+        </div>
+      </section>
+
+      <!-- Theme -->
+      <section id="tema" class="doc-section">
+        <h2><span class="es">Tema</span><span class="en">Theme</span></h2>
+        <p><span class="es">Ncatt sigue <code>vim.o.background</code>: Catppuccin <strong>Mocha</strong> en oscuro y
+            <strong>Latte</strong> en claro.</span><span class="en">Ncatt follows <code>vim.o.background</code>:
+            Catppuccin <strong>Mocha</strong> when dark and <strong>Latte</strong> when light.</span></p>
+
+        <div class="flavors">
+          <div class="flavor mocha">
+            <span>Mocha</span><code>background = "dark"</code>
+            <div class="swatches"><i style="background:#cba6f7"></i><i style="background:#89b4fa"></i><i
+                style="background:#a6e3a1"></i><i style="background:#f9e2af"></i><i style="background:#fab387"></i><i
+                style="background:#f38ba8"></i></div>
+          </div>
+          <div class="flavor latte">
+            <span>Latte</span><code>background = "light"</code>
+            <div class="swatches"><i style="background:#8839ef"></i><i style="background:#1e66f5"></i><i
+                style="background:#40a02b"></i><i style="background:#df8e1d"></i><i style="background:#fe640b"></i><i
+                style="background:#d20f39"></i></div>
+          </div>
+        </div>
+
+        <h3><code>flavor.lua</code></h3>
+        <p><span class="es">Un cambiador de tema del sistema puede escribir este archivo; se ejecuta antes de los
+            plugins. Si nombra un colorscheme que ya no existe, Ncatt vuelve a Catppuccin.</span><span class="en">A
+            system theme switcher can write this file; it runs before the plugins. If it names a colorscheme that is no
+            longer installed, Ncatt falls back to Catppuccin.</span></p>
+        <div class="code-block">
+          <div class="code-head"><span>lua · flavor.lua</span><button class="copy-btn" type="button"
+              aria-label="Copiar"><i class="bx bx-copy"></i></button></div>
+          <pre><code><span class="tok-k">vim</span>.o.background = <span class="tok-s">"dark"</span>            <span class="tok-c">-- o "light"</span>
+<span class="tok-k">vim</span>.g.weckt_colorscheme = <span class="tok-s">"catppuccin-mocha"</span></code></pre>
+        </div>
+
+        <h3><span class="es">Cambio en vivo</span><span class="en">Live switching</span></h3>
+        <p><span class="es">Varios plugins calculan sus colores una sola vez, así que tras un cambio en vivo conservaban
+            restos del tema anterior. <code>theme-sync.lua</code> resuelve esto: cada plugin registra un refrescador
+            y, después de cada <code>ColorScheme</code>, se ejecutan en orden.</span><span class="en">Several plugins
+            work out their colours only once, so after a live switch they kept pieces of the old theme.
+            <code>theme-sync.lua</code> fixes that: each plugin registers a refresher and they run in order after every
+            <code>ColorScheme</code>.</span></p>
+        <div class="code-block">
+          <div class="code-head"><span>lua</span><button class="copy-btn" type="button"
+              aria-label="Copiar"><i class="bx bx-copy"></i></button></div>
+          <pre><code><span class="tok-k">local</span> sync = <span class="tok-f">require</span>(<span class="tok-s">"theme-sync"</span>)
+
+<span class="tok-c">-- name, function, order (lower runs first)</span>
+sync.<span class="tok-f">on</span>(<span class="tok-s">"my-plugin"</span>, <span class="tok-k">function</span>()
+  <span class="tok-f">require</span>(<span class="tok-s">"my-plugin"</span>).<span class="tok-f">refresh</span>()
+<span class="tok-k">end</span>, <span class="tok-n">60</span>)</code></pre>
+        </div>
+        <p class="note"><i class="bx bx-info-circle"></i><span class="es"><code>weckt-palette.lua</code> devuelve la
+            paleta del sabor activo y se resuelve en cada acceso: úsala en lugar de colores fijos.</span><span
+            class="en"><code>weckt-palette.lua</code> returns the active flavour's palette and resolves on every access:
+            use it instead of hard-coded colours.</span></p>
+      </section>
+
+      <!-- Plugins -->
+      <section id="plugins" class="doc-section">
+        <h2>Plugins</h2>
+        <p><span class="es">Agrupados por área. El archivo indica dónde está su configuración.</span><span
+            class="en">Grouped by area. The file tells you where its configuration lives.</span></p>
+        <div id="plugin-groups"></div>
+      </section>
+
+      <!-- LSP -->
+      <section id="lsp" class="doc-section">
+        <h2><span class="es">LSP y lenguajes</span><span class="en">LSP &amp; languages</span></h2>
+        <p><span class="es">Mason instala estos servidores automáticamente y <code>mason-lspconfig</code> los activa.
+            <code>qmlls</code> viene con Qt y se activa a mano.</span><span class="en">Mason installs these servers
+            automatically and <code>mason-lspconfig</code> enables them. <code>qmlls</code> ships with Qt and is enabled
+            by hand.</span></p>
+        <div class="chips" id="lsp-chips"></div>
+        <p class="note"><i class="bx bx-info-circle"></i><span class="es">Treesitter instala parsers para más de 40
+            lenguajes y, con <code>auto_install</code>, descarga el que falte al abrir un archivo.</span><span
+            class="en">Treesitter installs parsers for 40+ languages and, with <code>auto_install</code>, fetches any
+            missing one when you open a file.</span></p>
+      </section>
+
+      <!-- Formatting -->
+      <section id="formateo" class="doc-section">
+        <h2><span class="es">Formateo</span><span class="en">Formatting</span></h2>
+        <p><span class="es"><code>conform.nvim</code> usa un formateador por lenguaje y el del LSP como respaldo. El
+            formateo al guardar está <strong>apagado</strong> por defecto, para no reescribir archivos ajenos:
+            actívalo con <kbd>Space</kbd> <kbd>u</kbd> <kbd>f</kbd>.</span><span class="en"><code>conform.nvim</code>
+            uses one formatter per language and the LSP's as a fallback. Format on save is <strong>off</strong> by
+            default, so it never rewrites someone else's file: turn it on with <kbd>Space</kbd> <kbd>u</kbd>
+            <kbd>f</kbd>.</span></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th><span class="es">Lenguaje</span><span class="en">Language</span></th>
+                <th><span class="es">Formateador</span><span class="en">Formatter</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Lua</td><td><code>stylua</code></td></tr>
+              <tr><td>JS · TS · React · Vue · Svelte · CSS · SCSS · HTML · JSON · YAML · Markdown · GraphQL</td><td><code>prettier</code></td></tr>
+              <tr><td>Python</td><td><code>ruff_organize_imports</code> → <code>ruff_format</code></td></tr>
+              <tr><td>Go</td><td><code>goimports</code> → <code>gofmt</code></td></tr>
+              <tr><td>Rust</td><td><code>rustfmt</code></td></tr>
+              <tr><td>C · C++</td><td><code>clang-format</code></td></tr>
+              <tr><td>sh · bash · zsh</td><td><code>shfmt -i 2 -ci</code></td></tr>
+              <tr><td>TOML</td><td><code>taplo</code></td></tr>
+              <tr><td>QML</td><td><code>qmlformat</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Debugging -->
+      <section id="depuracion" class="doc-section">
+        <h2><span class="es">Depuración</span><span class="en">Debugging</span></h2>
+        <p><span class="es"><code>nvim-dap</code> con <code>nvim-dap-ui</code> y texto virtual.
+            <code>mason-nvim-dap</code> instala los adaptadores:</span><span class="en"><code>nvim-dap</code> with
+            <code>nvim-dap-ui</code> and virtual text. <code>mason-nvim-dap</code> installs the adapters:</span></p>
+        <div class="chips">
+          <span class="chip" style="--c: var(--sky)"><b>delve</b>Go</span>
+          <span class="chip" style="--c: var(--yellow)"><b>debugpy</b>Python</span>
+          <span class="chip" style="--c: var(--peach)"><b>codelldb</b>C · C++ · Rust</span>
+          <span class="chip" style="--c: var(--green)"><b>js-debug</b>Node</span>
+        </div>
+        <p><span class="es">Pon un punto de interrupción con <kbd>Space</kbd> <kbd>d</kbd> <kbd>b</kbd> y arranca con
+            <kbd>F5</kbd>. Todos los atajos están en <a href="#atajos" data-filter="debug">Atajos → Depuración</a>.</span><span
+            class="en">Set a breakpoint with <kbd>Space</kbd> <kbd>d</kbd> <kbd>b</kbd> and start with <kbd>F5</kbd>.
+            Every keymap is under <a href="#atajos" data-filter="debug">Keymaps → Debugging</a>.</span></p>
+      </section>
+
+      <!-- Keymaps -->
+      <section id="atajos" class="doc-section">
+        <h2><span class="es">Atajos</span><span class="en">Keymaps</span></h2>
+        <p><span class="es">El líder es <kbd>Space</kbd>. Púlsalo y espera: which-key te muestra todo lo que puede
+            seguir.</span><span class="en">The leader is <kbd>Space</kbd>. Press it and wait: which-key shows everything
+            that can follow.</span></p>
+
+        <div class="keymap-tools">
+          <label class="keymap-search">
+            <i class="bx bx-filter-alt"></i>
+            <input id="keymap-filter" type="search" autocomplete="off" placeholder="gd, git, buffer…"
+              aria-label="Filtrar atajos" />
+          </label>
+          <div class="chips filter-chips" id="keymap-cats" role="group" aria-label="Categorías"></div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="keymap-table">
+            <thead>
+              <tr>
+                <th><span class="es">Teclas</span><span class="en">Keys</span></th>
+                <th><span class="es">Acción</span><span class="en">Action</span></th>
+                <th class="col-mode"><span class="es">Modo</span><span class="en">Mode</span></th>
+              </tr>
+            </thead>
+            <tbody id="keymap-body"></tbody>
+          </table>
+          <p class="empty" id="keymap-empty" hidden><span class="es">Ningún atajo coincide.</span><span class="en">No
+              keymap matches.</span></p>
+        </div>
+      </section>
+
+      <!-- Customize -->
+      <section id="personalizar" class="doc-section">
+        <h2><span class="es">Personalizar</span><span class="en">Customize</span></h2>
+        <ol class="steps compact">
+          <li><span class="es">Comportamiento del editor → <code>lua/vim-options.lua</code>.</span><span
+              class="en">Editor behaviour → <code>lua/vim-options.lua</code>.</span></li>
+          <li><span class="es">Un plugin → su archivo en <code>lua/plugins/</code>.</span><span class="en">A plugin → its
+              file in <code>lua/plugins/</code>.</span></li>
+          <li><span class="es">Tras cambiar plugins, ejecuta <code>:Lazy sync</code>.</span><span class="en">After
+              changing plugins, run <code>:Lazy sync</code>.</span></li>
+          <li><span class="es">Si tocas la interfaz, pruébala en Mocha y en Latte.</span><span class="en">If you touch the
+              UI, test it in both Mocha and Latte.</span></li>
+        </ol>
+        <h3><span class="es">Añadir un plugin</span><span class="en">Add a plugin</span></h3>
+        <p><span class="es">Crea un archivo nuevo en <code>lua/plugins/</code> que devuelva su especificación;
+            <code>lazy.nvim</code> lo encuentra solo.</span><span class="en">Create a new file in
+            <code>lua/plugins/</code> that returns its spec; <code>lazy.nvim</code> picks it up on its own.</span></p>
+        <div class="code-block">
+          <div class="code-head"><span>lua · lua/plugins/zen.lua</span><button class="copy-btn" type="button"
+              aria-label="Copiar"><i class="bx bx-copy"></i></button></div>
+          <pre><code><span class="tok-k">return</span> {
+  <span class="tok-s">"folke/zen-mode.nvim"</span>,
+  cmd = <span class="tok-s">"ZenMode"</span>,                 <span class="tok-c">-- load on demand</span>
+  keys = {
+    { <span class="tok-s">"&lt;leader&gt;uz"</span>, <span class="tok-s">"&lt;Cmd&gt;ZenMode&lt;CR&gt;"</span>, desc = <span class="tok-s">"Zen mode"</span> },
+  },
+  opts = {},
+}</code></pre>
+        </div>
+      </section>
+
+      <!-- Troubleshooting -->
+      <section id="problemas" class="doc-section">
+        <h2><span class="es">Solución de problemas</span><span class="en">Troubleshooting</span></h2>
+        <details>
+          <summary><span class="es">Los iconos se ven como cuadros</span><span class="en">Icons show up as
+              boxes</span></summary>
+          <p><span class="es">Tu terminal no usa una Nerd Font. Instala una (por ejemplo JetBrainsMono Nerd Font) y
+              selecciónala en la terminal.</span><span class="en">Your terminal is not using a Nerd Font. Install one
+              (e.g. JetBrainsMono Nerd Font) and select it in the terminal.</span></p>
+        </details>
+        <details>
+          <summary><span class="es">Un servidor LSP no arranca</span><span class="en">An LSP server does not
+              start</span></summary>
+          <p><span class="es">Abre <code>:Mason</code> para ver si se instaló y <code>:checkhealth vim.lsp</code> para
+              ver los clientes activos. Muchos servidores necesitan <code>node</code>/<code>npm</code>.</span><span
+              class="en">Open <code>:Mason</code> to check it is installed and <code>:checkhealth vim.lsp</code> to see
+              the active clients. Many servers need <code>node</code>/<code>npm</code>.</span></p>
+        </details>
+        <details>
+          <summary><span class="es">Error al compilar parsers de Treesitter</span><span class="en">Treesitter parsers
+              fail to build</span></summary>
+          <p><span class="es">Falta un compilador de C o <code>make</code>. Instálalos y ejecuta
+              <code>:TSUpdate</code>.</span><span class="en">A C compiler or <code>make</code> is missing. Install them
+              and run <code>:TSUpdate</code>.</span></p>
+        </details>
+        <details>
+          <summary><span class="es">¿Por qué no está <code>asm_lsp</code>?</span><span class="en">Why is
+              <code>asm_lsp</code> missing?</span></summary>
+          <p><span class="es">Mason lo compila con <code>cargo</code>, que muchas máquinas no tienen, así que salió de
+              las instalaciones automáticas. Instálalo a mano con <code>:MasonInstall asm-lsp</code> si tienes
+              Rust.</span><span class="en">Mason builds it with <code>cargo</code>, which many machines lack, so it was
+              dropped from the automatic installs. Install it by hand with <code>:MasonInstall asm-lsp</code> if you
+              have Rust.</span></p>
+        </details>
+        <details>
+          <summary><span class="es">Quiero volver a mi configuración anterior</span><span class="en">I want my old
+              config back</span></summary>
+          <div class="code-block">
+            <div class="code-head"><span>bash</span><button class="copy-btn" type="button"
+                aria-label="Copiar"><i class="bx bx-copy"></i></button></div>
+            <pre><code><span class="tok-c">$</span> rm -rf ~/.config/nvim ~/.local/share/nvim
+<span class="tok-c">$</span> mv ~/.config/nvim.bak ~/.config/nvim
+<span class="tok-c">$</span> mv ~/.local/share/nvim.bak ~/.local/share/nvim</code></pre>
+          </div>
+        </details>
+      </section>
+
+      <!-- License -->
+      <section id="licencia" class="doc-section">
+        <h2><span class="es">Licencia</span><span class="en">License</span></h2>
+        <p><span class="es">Ncatt usa una licencia propia de uso y mejora (ver <a
+              href="https://github.com/swenthdev/Ncatt/blob/main/LICENSE.txt" target="_blank"
+              rel="noopener noreferrer"><code>LICENSE.txt</code></a>). En resumen:</span><span class="en">Ncatt uses its
+            own use-and-improvement license (see <a href="https://github.com/swenthdev/Ncatt/blob/main/LICENSE.txt"
+              target="_blank" rel="noopener noreferrer"><code>LICENSE.txt</code></a>). In short:</span></p>
+        <div class="license-grid">
+          <div class="license yes">
+            <h3><i class="bx bx-check-circle"></i><span class="es">Puedes</span><span class="en">You can</span></h3>
+            <ul>
+              <li><span class="es">Usarla con fines personales.</span><span class="en">Use it for personal
+                  purposes.</span></li>
+              <li><span class="es">Modificarla y mejorarla.</span><span class="en">Modify and improve it.</span></li>
+              <li><span class="es">Compartir versiones modificadas con la misma licencia y citando al autor.</span><span
+                  class="en">Share modified versions under the same license, crediting the author.</span></li>
+            </ul>
+          </div>
+          <div class="license no">
+            <h3><i class="bx bx-x-circle"></i><span class="es">No puedes</span><span class="en">You can't</span></h3>
+            <ul>
+              <li><span class="es">Venderla ni usarla con fines comerciales o institucionales.</span><span
+                  class="en">Sell it or use it for commercial or institutional purposes.</span></li>
+              <li><span class="es">Sublicenciarla ni cambiar sus términos.</span><span class="en">Sublicense it or change
+                  its terms.</span></li>
+            </ul>
+          </div>
+        </div>
+        <p class="note"><i class="bx bx-git-pull-request"></i><span class="es">Las mejoras significativas se comparten
+            con un pull request al repositorio principal.</span><span class="en">Significant improvements are shared
+            through a pull request to the main repository.</span></p>
+      </section>
+
+      <footer class="doc-footer">
+        <p>
+          <span class="es">Hecho con</span><span class="en">Made with</span>
+          <i class="bx bxs-heart"></i>
+          <span class="es">por</span><span class="en">by</span>
+          <a href="https://swenthdev.kooltrack.com/" target="_blank" rel="noopener noreferrer">swenth<b>dev</b></a>
+          · <a href="https://catppuccin.com/" target="_blank" rel="noopener noreferrer">Catppuccin</a>
+        </p>
+        <a class="to-top" href="#inicio"><i class="bx bx-up-arrow-alt"></i><span class="es">Arriba</span><span
+            class="en">Top</span></a>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./script.js"></script>
+</body>
+
+</html>

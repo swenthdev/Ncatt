@@ -2,6 +2,10 @@
 
 > Neovim configuration in Lua using `lazy.nvim`.
 
+<p align="center"><img src="docs/logo/ncatt-logo-color.svg" height="140" alt="Ncatt" /></p>
+
+📖 **Docs:** [ncatt.kooltrack.com](https://ncatt.kooltrack.com/)
+
 [**English**](#english) | [**Español**](#espanol)
 
 ---
@@ -90,7 +94,7 @@ Then run `:Lazy sync` if needed.
 
 ### 📝 License
 
-This project is licensed under the **Ncatt Personal Use License v1.0**.
+This project is licensed under the **Ncatt Use and Improvement License v1.1** (*Licencia de Uso y Mejora*): personal use only, modifications welcome, no commercial use.
 See `LICENSE.txt` for details.
 
 ---
@@ -179,5 +183,5 @@ Luego ejecuta `:Lazy sync` si hace falta.
 
 ### 📝 Licencia
 
-Este proyecto está licenciado bajo la **Ncatt Personal Use License v1.0**.
+Este proyecto está licenciado bajo la **Licencia de Uso y Mejora v1.1** de Ncatt: solo uso personal, se permiten modificaciones y no se permite el uso comercial.
 Revisa `LICENSE.txt` para más detalles.

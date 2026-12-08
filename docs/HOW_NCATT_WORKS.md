@@ -24,6 +24,10 @@ It uses `lazy.nvim` to load plugins and keeps the setup split into small files i
   Bootstraps `lazy.nvim`, loads base settings, and applies a few global UI tweaks.
 - `lua/vim-options.lua`
   Contains editor options such as tabs, leader key, background mode, line numbers, and some core keymaps.
+- `lua/theme-sync.lua`
+  Repaints every component after a colorscheme change, so a live Mocha <-> Latte switch leaves no traces of the old theme.
+- `lua/weckt-palette.lua`
+  The Catppuccin palette of the active flavour, shared by the UI plugins.
 - `lua/plugins/*.lua`
   Each file defines one plugin or one feature area.
 
@@ -52,8 +56,12 @@ Main areas:
   Autocompletion with `nvim-cmp`, snippets, and Lua helper integration.
 - `lsp-config.lua`
   Language Server Protocol setup with Mason and Neovim's modern LSP flow.
-- `null-ls.lua`
-  External formatters through `none-ls`.
+- `formatting.lua`
+  Formatting with `conform.nvim` (one formatter per filetype, LSP as fallback); format on save is off until `<leader>uf`.
+- `editor.lua`
+  Everyday helpers: which-key, Trouble, todo-comments, nvim-surround, sticky context, colour swatches and LazyGit.
+- `debug.lua`
+  Debugging with `nvim-dap`, its UI and virtual text (Go, Python, C/C++/Rust, Node).
 - `git-stuff.lua`
   Git integration with Fugitive and Gitsigns.
 - `noice.lua` and `notify.lua`
@@ -80,7 +88,7 @@ Ncatt uses:
 - `nvim-lspconfig` with `vim.lsp.config()` and `vim.lsp.enable()`
 - `nvim-cmp` for completion
 - `lazydev.nvim` for a better Neovim Lua development experience
-- `none-ls.nvim` for formatters such as `stylua` and `prettier`
+- `conform.nvim` for formatters such as `stylua`, `prettier`, `ruff` and `shfmt` (installed by `mason-tool-installer`)
 
 ### Keymap idea
 
@@ -131,6 +139,10 @@ Usa `lazy.nvim` para cargar plugins y mantiene todo dividido en archivos pequeñ
   Inicializa `lazy.nvim`, carga la configuración base y aplica algunos ajustes globales de interfaz.
 - `lua/vim-options.lua`
   Contiene opciones del editor como tabs, tecla leader, modo de fondo, números de línea y atajos base.
+- `lua/theme-sync.lua`
+  Repinta cada componente tras un cambio de colorscheme, para que el cambio en vivo Mocha <-> Latte no deje restos del tema anterior.
+- `lua/weckt-palette.lua`
+  La paleta Catppuccin del sabor activo, compartida por los plugins de interfaz.
 - `lua/plugins/*.lua`
   Cada archivo define un plugin o un área funcional.
 
@@ -159,8 +171,12 @@ Cada archivo en `lua/plugins/` devuelve una tabla de Lua que `lazy.nvim` interpr
   Autocompletado con `nvim-cmp`, snippets e integración para Lua.
 - `lsp-config.lua`
   Configuración de LSP con Mason y el flujo moderno de Neovim.
-- `null-ls.lua`
-  Formateadores externos mediante `none-ls`.
+- `formatting.lua`
+  Formateo con `conform.nvim` (un formateador por tipo de archivo, el LSP como respaldo); el formateo al guardar está apagado hasta `<leader>uf`.
+- `editor.lua`
+  Ayudas del día a día: which-key, Trouble, todo-comments, nvim-surround, contexto fijo, muestras de color y LazyGit.
+- `debug.lua`
+  Depuración con `nvim-dap`, su interfaz y texto virtual (Go, Python, C/C++/Rust, Node).
 - `git-stuff.lua`
   Integración con Git usando Fugitive y Gitsigns.
 - `noice.lua` y `notify.lua`
@@ -187,7 +203,7 @@ Ncatt usa:
 - `nvim-lspconfig` con `vim.lsp.config()` y `vim.lsp.enable()`
 - `nvim-cmp` para autocompletado
 - `lazydev.nvim` para mejorar el desarrollo Lua en Neovim
-- `none-ls.nvim` para formateadores como `stylua` y `prettier`
+- `conform.nvim` para formateadores como `stylua`, `prettier`, `ruff` y `shfmt` (los instala `mason-tool-installer`)
 
 ### Idea de atajos
 
