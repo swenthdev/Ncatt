@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Ncatt's logo SVGs (a Neovim-style gem with cat ears, an N carved
-through it). Same visual language as weckt's logo: plain filled paths, round
+"""Generate Ncatt's logo SVGs (a minimal Neovim-style gem with cat ears). Same visual language as weckt's logo: plain filled paths, round
 corners, a Catppuccin gradient and a rounded-stroke lowercase wordmark.
 
 Dev-only tool, needs shapely:  python3 -m venv v && v/bin/pip install shapely
@@ -35,16 +34,7 @@ def mark():
     ear_r = affinity.scale(ear_l, -1, 1, origin=(50, 0))
     ears = unary_union([ear_l, ear_r]).difference(gem.buffer(3.2, quad_segs=32))
 
-    # The N, carved through the gem like weckt's wave: its first stroke runs
-    # past the bottom edge, so the cut opens the shape.
-    n = LineString([(36, 98), (36, 58), (64, 82), (64, 52)])
-    cut = n.buffer(5.0, quad_segs=24, cap_style="round", join_style="round")
-
-    # Two cat-slit eyes above the N.
-    eye = rounded(Polygon([(0, -5.5), (2.8, 0), (0, 5.5), (-2.8, 0)]), 0.7)
-    eyes = unary_union([affinity.translate(eye, 41, 43), affinity.translate(eye, 59, 43)])
-
-    return unary_union([gem.difference(cut).difference(eyes), ears]).buffer(0)
+    return unary_union([gem, ears]).buffer(0)
 
 
 def arc(cx, cy, r, a0, a1, k=64):
